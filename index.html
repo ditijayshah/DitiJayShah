@@ -90,7 +90,7 @@ p { margin: 0; }
 .sub a .clay { width: 32px; height: 32px; border-radius: 10px; }
 .sub a .clay .icon { width: 16px; height: 16px; }
 .sub a:hover { background: var(--mint-soft); color: var(--forest); }
-@media (max-width: 1240px) {
+@media (max-width: 1360px) {
   .nav-toggle { display: inline-flex; }
   .site-nav { position: absolute; left: 0; right: 0; top: 100%; background: var(--white); border-bottom: 1px solid var(--line); box-shadow: var(--shadow); max-height: calc(100vh - 72px); overflow-y: auto; }
   .site-nav:not(.open) { display: none; }
@@ -352,6 +352,31 @@ dialog.player iframe { display: block; width: 100%; aspect-ratio: 4 / 3; max-hei
 .bw-arch img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; filter: grayscale(100%); display: block; }
 .bw-arch .tag-float { position: absolute; left: -10px; bottom: 26px; background: var(--white); border-radius: 999px; padding: 8px 16px; font-size: 13px; font-weight: 700; color: var(--forest); box-shadow: var(--shadow); }
 @media (max-width: 820px) { .about-grid { grid-template-columns: 1fr; } }
+.bio-parts { display: grid; gap: 18px; margin-top: 36px; }
+.bio-part { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 16px; align-items: start; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; }
+.bio-part h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.bio-part p { font-size: 15px; }
+.bio-list { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; font-size: 15px; }
+.bio-list li::marker { color: var(--olive); }
+@media (max-width: 560px) { .bio-part { grid-template-columns: 1fr; } }
+.goal-art-title { font-size: 1.3rem; margin-top: 34px; }
+.goal-art { margin-top: 16px; }
+.goal-art .tile p { color: var(--ink); }
+.goal-art a { font-weight: 600; }
+.theory { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 28px; margin-top: 22px; align-items: start; }
+.theory-principles { background: var(--mint-soft); border-radius: var(--radius); padding: 22px 24px; }
+.theory-principles h3 { font-size: 1.15rem; }
+.theory-principles ol { margin: 12px 0 0; padding-left: 1.2em; display: grid; gap: 10px; font-size: 14.5px; }
+@media (max-width: 820px) { .theory { grid-template-columns: 1fr; } }
+.row-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.contact-form { margin-top: 40px; max-width: 760px; display: grid; gap: 16px; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+.contact-form label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 700; color: var(--forest-deep); }
+.contact-form input, .contact-form textarea { font: 15px var(--sans); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: 11px 14px; width: 100%; }
+.contact-form input:focus, .contact-form textarea:focus { outline: 2px solid var(--forest); outline-offset: 1px; }
+.cf-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 560px) { .cf-row { grid-template-columns: 1fr; } }
+.cf-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.cf-note { font-size: 13px; color: var(--muted); }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 6px; border-radius: 999px; background: var(--white); border: 1px solid var(--line); color: var(--forest-deep); font-size: 13.5px; font-weight: 600; }
 .chip .clay { width: 28px; height: 28px; border-radius: 50%; }
@@ -510,17 +535,27 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
             <li><a href="#education"><span class="clay k-olive"><svg class="icon"><use href="#i-cap"/></svg></span>Education Summary</a></li>
             <li><a href="#download-resume"><span class="clay k-forest"><svg class="icon"><use href="#i-down"/></svg></span>Download Resume</a></li>
           </ul></li>
-        <li><a href="#program" data-nav="program">Program of Study</a></li>
+        <li><a href="#program" data-nav="program">Program of Study<svg class="icon caret"><use href="#i-caret"/></svg></a>
+          <ul class="sub">
+            <li><a href="#courses"><span class="clay k-forest"><svg class="icon"><use href="#i-book"/></svg></span>All 12 Courses</a></li>
+            <li><a href="#course-table"><span class="clay k-olive"><svg class="icon"><use href="#i-checklist"/></svg></span>At a Glance</a></li>
+          </ul></li>
         <li><a href="#portfolio" data-nav="portfolio">Portfolio<svg class="icon caret"><use href="#i-caret"/></svg></a>
           <ul class="sub">
             <li><a href="#projects"><span class="clay k-mint"><svg class="icon"><use href="#i-laptop"/></svg></span>Projects &amp; eLearning</a></li>
             <li><a href="#case-studies"><span class="clay k-forest"><svg class="icon"><use href="#i-book"/></svg></span>Case Studies</a></li>
             <li><a href="#skills"><span class="clay k-sun"><svg class="icon"><use href="#i-star"/></svg></span>Skills &amp; Competencies</a></li>
             <li><a href="#design-rationale"><span class="clay k-olive"><svg class="icon"><use href="#i-puzzle"/></svg></span>Design Rationale</a></li>
+            <li><a href="#presentations"><span class="clay k-olive"><svg class="icon"><use href="#i-present"/></svg></span>Presentations &amp; Recordings</a></li>
+            <li><a href="#personal-theory"><span class="clay k-sun"><svg class="icon"><use href="#i-bulb"/></svg></span>Personal Theory of ID</a></li>
             <li><a href="#executive-summary"><span class="clay k-forest"><svg class="icon"><use href="#i-book"/></svg></span>Executive Summary</a></li>
             <li><a href="#about-portfolio"><span class="clay k-sage"><svg class="icon"><use href="#i-compass"/></svg></span>About This Portfolio</a></li>
           </ul></li>
-        <li><a href="#research" data-nav="research">Research</a></li>
+        <li><a href="#research" data-nav="research">Research<svg class="icon caret"><use href="#i-caret"/></svg></a>
+          <ul class="sub">
+            <li><a href="#study"><span class="clay k-forest"><svg class="icon"><use href="#i-cpu"/></svg></span>AI-Supported Learning Study</a></li>
+            <li><a href="#researchGrid"><span class="clay k-mint"><svg class="icon"><use href="#i-file"/></svg></span>Research Documents</a></li>
+          </ul></li>
         <li><a href="#journey" data-nav="journey">Journey at UTampa<svg class="icon caret"><use href="#i-caret"/></svg></a>
           <ul class="sub"><li><a href="#photos"><span class="clay k-mint"><svg class="icon"><use href="#i-image"/></svg></span>Photos</a></li></ul></li>
         <li><a href="#internship" data-nav="internship">Internship<svg class="icon caret"><use href="#i-caret"/></svg></a>
@@ -553,7 +588,7 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
       </div>
       <div class="stage">
         <div class="halo"></div>
-        <div class="arch"><img src="images/diti-headshot.jpg" alt="Portrait of Diti Jay Shah" width="477" height="507"></div>
+        <div class="arch"><img src="images/diti-headshot.jpg" alt="Professional headshot of Diti Jay Shah, smiling, wearing a navy dress against a light gray background" width="477" height="507"></div>
         <span class="clay sticker s1 k-sun" aria-hidden="true"><svg class="icon"><use href="#i-bulb"/></svg></span>
         <span class="clay sticker s2 k-mint" aria-hidden="true"><svg class="icon"><use href="#i-cursor"/></svg></span>
         <span class="clay sticker s3 k-olive" aria-hidden="true"><svg class="icon"><use href="#i-book"/></svg></span>
@@ -588,6 +623,7 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
           <div class="sec-head"><span class="clay k-sun"><svg class="icon"><use href="#i-heart"/></svg></span><h2>A Bit about Diti</h2></div>
           <div class="prose">
             <p>Diti Jay Shah is a Learning and Development professional with experience in education, instructional design, and professional training since 2008. Her career spans higher education, corporate learning, and diverse educational settings, where she has designed and supported engaging learning experiences for adult learners.</p>
+            <p>Her areas of expertise include instructional design, adult learning, eLearning development, project management, and professional development. She is passionate about creating practical, learner-centered experiences that use technology thoughtfully to make learning meaningful, accessible, and engaging.</p>
           </div>
           <div class="chips">
             <span class="chip"><span class="clay k-mint"><svg class="icon"><use href="#i-puzzle"/></svg></span>Instructional Design</span>
@@ -596,15 +632,25 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
             <span class="chip"><span class="clay k-forest"><svg class="icon"><use href="#i-checklist"/></svg></span>Project Management</span>
             <span class="chip"><span class="clay k-sun"><svg class="icon"><use href="#i-steps"/></svg></span>Professional Development</span>
           </div>
-          <button type="button" class="intro-video" data-intro><span class="thumb"><img src="media/meet-diti-poster.jpg" alt=""><span class="pbtn"><svg class="icon"><use href="#i-play"/></svg></span></span><span><b>Watch my introduction</b><small>30-second AI video, made with HeyGen</small></span></button>
-          <details class="more"><summary><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span>Read more</summary>
-            <div class="prose"><p>Her areas of expertise include instructional design, adult learning, eLearning development, project management, and professional development. She is passionate about creating practical, learner-centered experiences that use technology thoughtfully to make learning meaningful, accessible, and engaging.</p></div>
-          </details>
+          <button type="button" class="intro-video" data-intro><span class="thumb"><img src="media/meet-diti-poster.jpg" alt="Still from Diti's AI-generated introduction video"><span class="pbtn"><svg class="icon"><use href="#i-play"/></svg></span></span><span><b>Watch my introduction</b><small>30-second AI video, made with HeyGen</small></span></button>
         </div>
         <div class="bw-arch">
-          <div class="frame"><img src="images/diti-headshot.jpg" alt="Black-and-white portrait of Diti Jay Shah" width="477" height="507"></div>
+          <div class="frame"><img src="images/diti-headshot.jpg" alt="Black-and-white professional headshot of Diti Jay Shah, smiling, with shoulder-length dark hair" width="477" height="507"></div>
           <span class="tag-float">In education since 2008</span>
         </div>
+      </div>
+      <div class="bio-parts">
+        <div class="bio-part"><span class="clay k-olive"><svg class="icon"><use href="#i-cap"/></svg></span><div><h3>Education &amp; Credentials</h3>
+          <p>Diti holds a Master of Science in Instructional Design and Technology from the University of Tampa (2026) and a Master of Education in Adult Education and Community Development, with a collaborative specialization in Comparative, International, and Development Education, from the Ontario Institute for Studies in Education, University of Toronto (2023). She also earned a Bachelor of Education (2013) and a Master of Arts (2008) and Bachelor of Arts (2006) in English Literature from Gujarat University, India, and is certified in Teaching English to Speakers of Other Languages (TESOL) by the University of Toronto (2019).</p></div></div>
+        <div class="bio-part"><span class="clay k-sun"><svg class="icon"><use href="#i-star"/></svg></span><div><h3>Experience &amp; Notable Achievements</h3>
+          <ul class="bio-list">
+            <li><b>Indian Institute of Management Ahmedabad</b>, Academic Advisor – Associate (2010–2015): conducted research, data analysis, and content development for executive training, improving training efficiency and reducing costs through innovative learning strategies.</li>
+            <li><b>Teleperformance Canada</b>, Senior Subject Matter Expert, Training (2018–2019): partnered with stakeholders to design training programs and raised training quality metrics by coaching new hires and peers.</li>
+            <li><b>Canadian Imperial Bank of Commerce</b>, Financial Services Specialist, Learning &amp; Development (2019–2021): developed business-focused curriculum and training aids with subject matter experts and was recognized for increasing compliance scores.</li>
+            <li><b>Vaso Technology (NetWolves)</b>, Intern, Learning and Development (2026): enhanced two training courses, turned video-based sales training into job aids and process guides, and used generative AI to improve training visuals. Her manager called her "a valuable addition to any e-learning or instructional design team."</li>
+          </ul></div></div>
+        <div class="bio-part"><span class="clay k-forest"><svg class="icon"><use href="#i-pin"/></svg></span><div><h3>Today</h3>
+          <p>Diti is completing her research study on AI-supported personalized learning in higher education and is seeking Instructional Designer and Learning and Development roles. She lives in Land O' Lakes, Florida.</p></div></div>
       </div>
     </div>
     <div class="block" id="goal-statement">
@@ -622,6 +668,18 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
         <div class="prose"><p>With a professional background spanning teaching, adult education, corporate learning, and instructional design since 2008, I bring a diverse perspective to creating meaningful learning experiences. My graduate studies have strengthened my expertise in instructional design, technology integration, multimedia development, assessment, and learner-centered approaches. I consider instructional planning, adult learning, and content development among my strongest competencies, while continuing to advance my skills in learning analytics, accessibility, and AI-supported learning.</p></div>
       </details>
       <a class="btn ghost" style="margin-top:18px" href="https://drive.google.com/file/d/1trwc3tjHUrarIz8-sD8XQhWZ6LpuNOQ-FVXpoTHstaw/view" target="_blank" rel="noopener"><svg class="icon"><use href="#i-file"/></svg>Read the full Goals Statement</a>
+      <h3 class="goal-art-title">My key skills and the artifacts that show them</h3>
+      <div class="grid goal-art">
+        <div class="card tile"><span class="clay k-forest"><svg class="icon"><use href="#i-checklist"/></svg></span><h3>Managing programs and projects with data</h3>
+          <p><b>Artifacts:</b> <a href="https://drive.google.com/file/d/1EnB-Z_w6L4sMYENVvqFagwprr2P8UBjWwTv9lt2f454/view" target="_blank" rel="noopener">Needs Analysis Document (EME 610)</a> and <a href="https://drive.google.com/file/d/1zLjcKOe4s7o3LcV6mUmjC_yPialpl_Jz/view" target="_blank" rel="noopener">Research Report (EME 603)</a>.</p>
+          <p><b>Why:</b> the needs analysis uses data to define a performance gap before any training is designed, and my research study collects and analyzes learner data to guide instructional decisions.</p></div>
+        <div class="card tile"><span class="clay k-mint"><svg class="icon"><use href="#i-puzzle"/></svg></span><h3>Designing learning grounded in how adults learn</h3>
+          <p><b>Artifacts:</b> <a href="https://drive.google.com/file/d/14BA5omqkqksw_8OMawGjhWq0XOQluoTkSdbaLHciKX4/view" target="_blank" rel="noopener">Instructional Design Document (EME 601)</a> and <a href="#cs-principal">A Principal's First Year (EME 607)</a>.</p>
+          <p><b>Why:</b> the design document applies Gagné's Nine Events, measurable objectives and rubric-based assessments to a real workplace need, and the simulation gives adult professionals realistic, job-embedded decisions with feedback.</p></div>
+        <div class="card tile"><span class="clay k-sun"><svg class="icon"><use href="#i-users"/></svg></span><h3>Working with others and communicating clearly</h3>
+          <p><b>Artifacts:</b> <a href="#cs-eme601">EME 601 team design project</a>, <a href="#netwolves">NetWolves internship</a> and <a href="https://drive.google.com/file/d/18BgnOvbo-Nux-FjNb9S2m-Wx0D46NThU/view" target="_blank" rel="noopener">Recorded Session (EME 613)</a>.</p>
+          <p><b>Why:</b> I co-designed the EME 601 course in a four-person team with peer review, collaborated with subject matter experts at NetWolves, and presented a complete learning design to an audience in EME 613.</p></div>
+      </div>
       <div class="direction"><span class="clay k-forest"><svg class="icon"><use href="#i-compass"/></svg></span><div><h3>My Professional Direction</h3><p>My goal is to continue growing as an instructional designer and learning experience design professional, creating innovative, accessible, and evidence-informed learning solutions for educational institutions and organizations.</p></div></div>
     </div>
   </div>
@@ -637,7 +695,7 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
     <div class="block" id="education">
       <div class="sec-head"><span class="clay k-olive"><svg class="icon"><use href="#i-cap"/></svg></span><h2>Education Summary</h2></div>
       <ol class="timeline">
-        <li><span class="clay k-forest"><svg class="icon"><use href="#i-laptop"/></svg></span><span class="yr">Current</span><div><h3>M.S. Instructional Design &amp; Technology</h3><p>University of Tampa · Fall 2025 – Fall 2026 · 40 credit hours</p></div></li>
+        <li><span class="clay k-forest"><svg class="icon"><use href="#i-laptop"/></svg></span><span class="yr">2026</span><div><h3>M.S. Instructional Design &amp; Technology</h3><p>University of Tampa · Fall 2025 – Fall 2026 · 40 credit hours</p></div></li>
         <li><span class="clay k-mint"><svg class="icon"><use href="#i-globe"/></svg></span><span class="yr">2023</span><div><h3>M.Ed. Adult Education &amp; Community Development</h3><p>Collaborative Specialization in Comparative, International, and Development Education · OISE, University of Toronto</p></div></li>
         <li><span class="clay k-sun"><svg class="icon"><use href="#i-award"/></svg></span><span class="yr">2019</span><div><h3>TESOL Certificate</h3><p>University of Toronto</p></div></li>
         <li><span class="clay k-sage"><svg class="icon"><use href="#i-users"/></svg></span><span class="yr">2013</span><div><h3>Bachelor of Education (B.Ed.)</h3></div></li>
@@ -645,7 +703,7 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
         <li><span class="clay k-mint"><svg class="icon"><use href="#i-pen"/></svg></span><span class="yr">2006</span><div><h3>B.A. English Literature</h3><p>Gujarat University, India</p></div></li>
       </ol>
       <details class="more"><summary><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span>Read the full summary</summary>
-        <div class="prose"><p>She holds a Master of Education in Adult Education and Community Development with a collaborative specialization in Comparative, International, and Development Education from the Ontario Institute for Studies in Education, University of Toronto (2023). She is currently pursuing a Master of Science in Instructional Design and Technology at the University of Tampa. Diti also completed a Bachelor of Education (2013) and earned both a Master of Arts (2008) and a Bachelor of Arts (2006) in English Literature from Gujarat University, India. Additionally, she is certified in Teaching English to Speakers of Other Languages (TESOL) from the University of Toronto (2019).</p></div>
+        <div class="prose"><p>She holds a Master of Education in Adult Education and Community Development with a collaborative specialization in Comparative, International, and Development Education from the Ontario Institute for Studies in Education, University of Toronto (2023). She completed a Master of Science in Instructional Design and Technology at the University of Tampa (2026). Diti also completed a Bachelor of Education (2013) and earned both a Master of Arts (2008) and a Bachelor of Arts (2006) in English Literature from Gujarat University, India. Additionally, she is certified in Teaching English to Speakers of Other Languages (TESOL) from the University of Toronto (2019).</p></div>
       </details>
     </div>
     <div class="block" id="download-resume">
@@ -701,7 +759,9 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
   </div></div>
   <nav class="jumpbar" aria-label="Portfolio sections"><div class="wrap">
     <a href="#projects">Projects <span class="count" id="projCount"></span></a>
+    <a href="#presentations">Presentations</a>
     <a href="#case-studies">Case Studies</a>
+    <a href="#personal-theory">Personal Theory</a>
     <a href="#skills">Skills</a>
     <a href="#design-rationale">Design Rationale</a>
     <a href="#executive-summary">Executive Summary</a>
@@ -713,6 +773,12 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
       <div class="sec-head"><span class="clay k-mint"><svg class="icon"><use href="#i-laptop"/></svg></span><h2>eLearning Modules &amp; Projects</h2></div>
       <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
       <div class="grid" id="projectGrid"></div>
+    </div>
+
+    <div class="block" id="presentations">
+      <div class="sec-head"><span class="clay k-olive"><svg class="icon"><use href="#i-present"/></svg></span><h2>Presentations &amp; Recordings</h2></div>
+      <p class="sec-sub">Slide presentations, my recorded EME 613 session and my podcast in one place.</p>
+      <div class="grid" id="presGrid"></div>
     </div>
 
     <!-- Case studies -->
@@ -785,7 +851,50 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
             <button type="button" class="btn" data-play="1">Play Module<svg class="icon"><use href="#i-play"/></svg></button>
           </div></details>
 
+        <details class="fold cs" id="cs-eme601"><summary><span class="clay k-olive"><svg class="icon"><use href="#i-file"/></svg></span><div><h3>Designing Made Simple: Creating Impactful Infographics with Canva</h3><small>EME 601 · Instructional Design Document with needs analysis</small></div><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+          <div class="inner">
+            <div class="cs-top"><svg class="ill" data-ill="doc" aria-hidden="true"></svg><p>A complete instructional design document for a training course that teaches new communication hires at the Tampa Bay Times to design on-brand infographics in Canva, written by a four-person team in EME 601 (September 2025).</p></div>
+            <dl class="cs-grid">
+              <div><dt>Instructional problem</dt><dd>New hires are strong writers and researchers but lack design training, while the Tampa Bay Times expects accurate, timely, engaging visuals. The gap slows turnaround and overloads the design team.</dd></div>
+              <div><dt>Target learners</dt><dd>Professionals in communication, journalism, marketing and administrative roles with little or no design background, working long, fast-paced days.</dd></div>
+              <div><dt>Conditions</dt><dd>A 90-minute, instructor-led, synchronous virtual session, so busy staff can join from any location, followed by asynchronous support: short tutorial videos, templates and job aids for continued practice.</dd></div>
+              <div><dt>Scope</dt><dd>Five measurable objectives (navigating Canva, applying the brand kit, creating an infographic, exporting files, using design fundamentals), each with a matching assessment, two scoring rubrics, and a timed schedule: 10 min introduction, 15 min demo, 20 min guided practice, 30 min independent project, 15 min feedback.</dd></div>
+              <div><dt>My role</dt><dd>Co-designer in Group 2, "Visual Communicators," with Bryn, Carmen and Asha. Each member drafted sections of the document independently, then the team peer-reviewed every section and coordinated revisions through a group chat.</dd></div>
+              <div><dt>Design framework</dt><dd>Gagné's Nine Events of Instruction, grounded in cognitive learning theory, from a strong-versus-weak infographic hook to a published final project that supports retention and transfer.</dd></div>
+            </dl>
+            <a class="btn" href="https://drive.google.com/file/d/14BA5omqkqksw_8OMawGjhWq0XOQluoTkSdbaLHciKX4/view" target="_blank" rel="noopener">Open the Design Document<svg class="icon"><use href="#i-out"/></svg></a>
+          </div></details>
+
       </div>
+    </div>
+
+    <!-- Personal theory of instructional design (EME 602) -->
+    <div class="block" id="personal-theory">
+      <div class="sec-head"><span class="clay k-sun"><svg class="icon"><use href="#i-bulb"/></svg></span><h2>My Personal Theory of Instructional Design</h2></div>
+      <p class="sec-sub">Learners build understanding actively, so I design experiences they can build with.</p>
+      <div class="theory">
+        <div class="prose" style="margin-top:0">
+          <p>My personal theory of instructional design rests on constructivism, drawing on Jean Piaget's genetic epistemology. I believe learning is an active process of building understanding rather than passively receiving information. Learners make sense of new experiences by fitting them into what they already know (assimilation) and by reshaping their thinking when something does not fit (accommodation) (Driscoll, 2004).</p>
+          <p>Piaget's stages suggest a ceiling at formal operations, but research on information processing and expertise shows that adults keep learning throughout life, and that people do not always reason at the most advanced level (Driscoll, 2004). Because I design mostly for adults, I combine this constructivist view with cognitive information processing, which explains how learners attend to, encode and retrieve information, and with adult learning principles that value relevance and experience (Knowles et al., 2015).</p>
+        </div>
+        <div class="theory-principles">
+          <h3>How this theory shapes my design decisions</h3>
+          <ol>
+            <li><b>Start from what learners already know.</b> The EME 601 Canva course opens by connecting reporters' writing and research strengths to design.</li>
+            <li><b>Create productive challenge.</b> Branching scenarios, such as my Storyline quiz and <em>A Principal's First Year</em>, let learners test their thinking and see consequences that prompt them to adjust it.</li>
+            <li><b>Organize information for memory.</b> Following cognitive information processing, I chunk content, signal what matters and build in practice and retrieval.</li>
+            <li><b>Keep it relevant for adults.</b> Real workplace problems and room for reflection make learning stick beyond the course.</li>
+          </ol>
+        </div>
+      </div>
+      <div class="row-links">
+        <a class="btn" href="https://drive.google.com/file/d/1vkxZnV3-GzSxUqAstejuXh4BejcYi0hM/view" target="_blank" rel="noopener"><svg class="icon"><use href="#i-file"/></svg>Theory Paper (EME 602)</a>
+        <a class="btn ghost" href="https://drive.google.com/file/d/1czeLPoMbKyIQ-YqtWKX3oFOW86TwBXym/view" target="_blank" rel="noopener"><svg class="icon"><use href="#i-out"/></svg>Cognitive Information Processing Theory presentation</a>
+      </div>
+      <ul class="refs" style="margin-top:20px">
+        <li>Driscoll, M. P. (2004). <em>Psychology of learning for instruction</em> (3rd ed.). Pearson.</li>
+        <li>Knowles, M. S., Holton, E. F., III, &amp; Swanson, R. A. (2015). <em>The adult learner</em> (8th ed.). Routledge.</li>
+      </ul>
     </div>
 
     <div class="block" id="skills">
@@ -830,6 +939,7 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
           <div class="inner prose">
             <p>I am Diti Jay Shah, an educator, Learning and Development professional, and emerging instructional designer with over a decade of experience across educational, corporate, and professional training environments. My professional journey, combined with my Master of Science in Instructional Design and Technology at the University of Tampa, has strengthened my ability to design engaging, accessible, and learner-centered educational experiences.</p>
             <p>This portfolio represents the intersection of my professional experience, academic learning, creativity, and commitment to continuous improvement. It showcases my ability to transform instructional challenges into meaningful learning solutions by integrating learning theories, instructional design frameworks, emerging technologies, and evidence-informed practices.</p>
+            <p>Both established and emerging approaches shaped specific decisions in my work. Long-standing models gave my projects their structure: Gagné's Nine Events of Instruction organized every stage of the 90-minute Canva infographic course in my EME 601 design document, and scenario-based practice with consequence feedback drives my Storyline Branched Scenario Quiz. Current trends pushed my work forward: generative AI made it possible to build the 20-scene branching simulation <em>A Principal's First Year</em> for EME 607, and open education and AI shaped the Emotional Intelligence MOOC and open, AI-enhanced textbook I presented in EME 613.</p>
           </div></details>
         <details class="fold"><summary><span class="clay k-sage"><svg class="icon"><use href="#i-layers"/></svg></span><div><h3>Five Core Areas of Professional Competency</h3><small>How my work is organized</small></div><span class="plus"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
           <div class="inner prose">
@@ -975,11 +1085,19 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
   <div class="wrap">
     <div class="block">
       <div class="contact-grid">
-        <div class="contact-card"><span class="clay k-mint"><svg class="icon"><use href="#i-phone"/></svg></span><span class="label">Phone</span><span class="val"><a href="tel:+18137647925">813-764-7925</a></span><button class="copy" data-copy="813-764-7925">Copy</button></div>
         <div class="contact-card"><span class="clay k-sun"><svg class="icon"><use href="#i-mail"/></svg></span><span class="label">Email</span><span class="val"><a href="mailto:ditishah1202@gmail.com">ditishah1202@gmail.com</a></span><button class="copy" data-copy="ditishah1202@gmail.com">Copy</button></div>
         <div class="contact-card"><span class="clay k-forest"><svg class="icon"><use href="#i-linkedin"/></svg></span><span class="label">LinkedIn</span><span class="val"><a href="https://www.linkedin.com/in/diti-jay-shah-0515ab28/" target="_blank" rel="noopener">diti-jay-shah-0515ab28</a></span><a class="copy" href="https://www.linkedin.com/in/diti-jay-shah-0515ab28/" target="_blank" rel="noopener">Open profile</a></div>
         <div class="contact-card"><span class="clay k-olive"><svg class="icon"><use href="#i-pin"/></svg></span><span class="label">Location</span><span class="val">Land O' Lakes, Florida</span></div>
       </div>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="sec-head"><span class="clay k-mint"><svg class="icon"><use href="#i-mail"/></svg></span><h2>Send Diti a message</h2></div>
+        <div class="cf-row">
+          <label for="cfName">Your name<input id="cfName" name="name" type="text" autocomplete="name" required></label>
+          <label for="cfEmail">Your email<input id="cfEmail" name="email" type="email" autocomplete="email" required></label>
+        </div>
+        <label for="cfMsg">Message<textarea id="cfMsg" name="message" rows="5" required></textarea></label>
+        <div class="cf-actions"><button type="submit" class="btn"><svg class="icon"><use href="#i-mail"/></svg>Send message</button><span class="cf-note" id="cfNote">Opens your email app with your message ready to send.</span></div>
+      </form>
     </div>
   </div>
 </section>
@@ -1010,7 +1128,6 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
   <div class="wrap">
     <div><div class="sig">Diti Jay Shah</div><span>© 2026 · Instructional Designer &amp; Learning Experience Designer</span></div>
     <div class="foot-icons">
-      <a class="clay k-mint" href="tel:+18137647925" aria-label="Phone"><svg class="icon"><use href="#i-phone"/></svg></a>
       <a class="clay k-sun" href="mailto:ditishah1202@gmail.com" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
       <a class="clay k-sage" href="https://www.linkedin.com/in/diti-jay-shah-0515ab28/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
     </div>
@@ -1115,14 +1232,14 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
     { t: "Emotional Intelligence", tool: "Articulate 360", cat: "elearning", ill: "heart", bg: "p-olive", url: "https://share.articulate.com/pPXRy5gGLlCORau_ONgoc", d: "Workplace scenarios that build self-awareness and empathy." },
     { t: "Teaching and Learning at a Distance", tool: "Articulate 360", cat: "elearning", ill: "globe", bg: "p-mint", url: "https://share.articulate.com/4wRo47i4Ey3KXB0JWJgzO", d: "Principles of effective online learning, modeled in the module itself." },
     { t: "360° Virtual Visit to the Taj Mahal", tool: "360° Immersive", cat: "immersive", ill: "taj", bg: "p-forest", url: "https://schools.360cities.net/image/img-3991-panorama", d: "Explore the Taj Mahal in an immersive 360° virtual learning experience." },
-    { t: "Ethics Podcast", tool: "Audio Podcast · 23 min", cat: "media", ill: "mic", bg: "p-sage", url: "https://drive.google.com/file/d/1JU2V50bM3mU4JP_JvAn2-mGRL4wHwH6w/view", d: "An instructional podcast episode on ethics, designed for listening on the go." },
-    { t: "Recorded Session Video", tool: "EME 613 · Video · 12 min", cat: "media", img: "media/recorded-session-poster.jpg", bg: "p-olive", url: "https://drive.google.com/file/d/18BgnOvbo-Nux-FjNb9S2m-Wx0D46NThU/view", d: "Captures an important concept of recorded sessions for asynchronous online learning experiences." },
+    { t: "Ethics Podcast", pres: true, tool: "Audio Podcast · 23 min", cat: "media", ill: "mic", bg: "p-sage", url: "https://drive.google.com/file/d/1JU2V50bM3mU4JP_JvAn2-mGRL4wHwH6w/view", d: "An instructional podcast episode on ethics, designed for listening on the go." },
+    { t: "Recorded Session Video", pres: true, tool: "EME 613 · Video · 12 min", cat: "media", img: "media/recorded-session-poster.jpg", bg: "p-olive", url: "https://drive.google.com/file/d/18BgnOvbo-Nux-FjNb9S2m-Wx0D46NThU/view", d: "Captures an important concept of recorded sessions for asynchronous online learning experiences." },
     { t: "Canva Infographics", tool: "Articulate 360 · Canva", cat: "visual", ill: "infog", bg: "p-mint", url: "https://360.articulate.com/review/content/ac15ce4f-3f4f-44ce-8ed3-8b6411660fc6/review", d: "Complex ideas condensed into clear visual summaries." },
-    { t: "Canva Presentation", tool: "Canva", cat: "visual", ill: "easel", bg: "p-sage", url: "https://canva.link/071zc9ggcf1q3bt", d: "A visual presentation built for live or self-paced delivery." },
+    { t: "Canva Presentation", pres: true, tool: "Canva", cat: "visual", ill: "easel", bg: "p-sage", url: "https://canva.link/071zc9ggcf1q3bt", d: "A visual presentation built for live or self-paced delivery." },
     { t: "Canva Infographic", tool: "Canva", cat: "visual", ill: "poster", bg: "p-olive", url: "https://canva.link/nhkb6uwom2e8i8h", d: "A one-page visual quick reference." },
-    { t: "Cognitive Information Processing Theory", tool: "Presentation · EME 602", cat: "visual", ill: "slides", bg: "p-mint", url: "https://drive.google.com/file/d/1czeLPoMbKyIQ-YqtWKX3oFOW86TwBXym/view", d: "How learners attend to, encode and retrieve information, and what that means for instructional design." },
-    { t: "Designing an Emotional Intelligence Learning Experience", tool: "Presentation", cat: "visual", ill: "slides2", bg: "p-sage", url: "https://drive.google.com/file/d/1LKCfVbsC01ntVP4d5OqOR5mwZrNrnFsa/view", d: "The design story behind the Emotional Intelligence learning experience." },
-    { t: "Instructional Design Document", tool: "EME 601 · Design Document", cat: "docs", ill: "doc", bg: "p-mint", url: "https://drive.google.com/file/d/14BA5omqkqksw_8OMawGjhWq0XOQluoTkSdbaLHciKX4/view", d: "A complete instructional design document: learner analysis, objectives, strategies and assessment plan." },
+    { t: "Cognitive Information Processing Theory", pres: true, tool: "Presentation · EME 602", cat: "visual", ill: "slides", bg: "p-mint", url: "https://drive.google.com/file/d/1czeLPoMbKyIQ-YqtWKX3oFOW86TwBXym/view", d: "How learners attend to, encode and retrieve information, and what that means for instructional design." },
+    { t: "Designing an Emotional Intelligence Learning Experience", pres: true, tool: "Presentation", cat: "visual", ill: "slides2", bg: "p-sage", url: "https://drive.google.com/file/d/1LKCfVbsC01ntVP4d5OqOR5mwZrNrnFsa/view", d: "The design story behind the Emotional Intelligence learning experience." },
+    { t: "Instructional Design Document", tool: "EME 601 · Design Document", cat: "docs", cs: "cs-eme601", csLabel: "Read the annotation", ill: "doc", bg: "p-mint", url: "https://drive.google.com/file/d/14BA5omqkqksw_8OMawGjhWq0XOQluoTkSdbaLHciKX4/view", d: "A complete instructional design document: learner analysis, objectives, strategies and assessment plan." },
     { t: "Needs Analysis Document", tool: "EME 610 · Design Document", cat: "docs", ill: "lens", bg: "p-sage", url: "https://drive.google.com/file/d/1EnB-Z_w6L4sMYENVvqFagwprr2P8UBjWwTv9lt2f454/view", d: "A needs analysis that identifies the performance gap, the learners and the context before any training is designed." },
     { t: "Branched Scenario Quiz", tool: "Articulate Storyline", cat: "elearning", img: "images/sl-branched.jpg", bg: "p-sage", play: "storyline/branched-scenario/story.html", cs: "cs-branched", d: "A branching scenario quiz where each learner choice leads down a different path." },
     { t: "Holiday Traditions of the World", tool: "Articulate Storyline", cat: "elearning", img: "images/sl-holiday.jpg", bg: "p-mint", play: "storyline/holiday-traditions/story.html", cs: "cs-holiday", d: "An illustrated, narrated tour of how cultures around the world celebrate." },
@@ -1131,7 +1248,7 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
   ];
   const cats = [["all", "All work"], ["elearning", "eLearning"], ["media", "Audio & Video"], ["visual", "Visual Design"], ["immersive", "Immersive"], ["docs", "Design Documents"]];
   const pGrid = document.getElementById("projectGrid");
-  const picHtml = p => p.img ? '<div class="pic photo"><img loading="lazy" src="' + p.img + '" alt=""></div>' : '<div class="pic ' + p.bg + '">' + ill(p.ill) + '</div>';
+  const picHtml = p => p.img ? '<div class="pic photo"><img loading="lazy" src="' + p.img + '" alt="' + esc("Preview of " + p.t) + '"></div>' : '<div class="pic ' + p.bg + '">' + ill(p.ill) + '</div>';
   const player = document.getElementById("player"), playerFrame = document.getElementById("playerFrame"), playerTitle = document.getElementById("playerTitle"), playerOut = document.getElementById("playerOut");
   const mediaDlg = document.getElementById("mediaDlg"), mediaBox = document.getElementById("mediaBox");
   const openMedia = p => {
@@ -1148,20 +1265,23 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
   const openPlayer = p => { playerTitle.textContent = p.t; playerFrame.src = p.play; playerOut.href = p.play; if (player.showModal) player.showModal(); };
   document.getElementById("playerClose").addEventListener("click", () => player.close());
   player.addEventListener("close", () => { playerFrame.src = "about:blank"; });
-  projects.forEach(p => {
+  const makeCard = p => {
     let action;
     if (p.media) action = '<div class="actions"><button type="button" class="btn play">' + (p.media.type === "audio" ? "Listen" : "Watch") + icon("i-play") + '</button><a class="mini" target="_blank" rel="noopener" href="' + p.drive + '">Open in Google Drive</a></div>';
     else if (p.play) action = '<div class="actions"><button type="button" class="btn play">Play Module' + icon("i-play") + '</button><a class="mini" target="_blank" rel="noopener" href="' + p.play + '">Open in new tab</a></div>';
     else if (p.url) action = '<a class="btn" target="_blank" rel="noopener">View Project' + icon("i-out") + '</a>';
     else action = '<span class="btn disabled" aria-disabled="true">Coming Soon</span>';
-    const cs = p.cs ? '<a class="cs-link" href="#' + p.cs + '">' + icon("i-book") + 'Read the case study</a>' : '';
+    const cs = p.cs ? '<a class="cs-link" href="#' + p.cs + '">' + icon("i-book") + (p.csLabel || 'Read the case study') + '</a>' : '';
     const a = el("article", "card project", picHtml(p) + '<div class="body"><span class="tag">' + esc(p.tool) + '</span><h3>' + esc(p.t) + '</h3><p>' + esc(p.d) + '</p>' + cs + action + '</div>');
     a.dataset.cat = p.cat;
     if (p.media) a.querySelector("button.play").addEventListener("click", () => openMedia(p));
     else if (p.play) a.querySelector("button.play").addEventListener("click", () => openPlayer(p));
     else if (p.url) a.querySelector("a.btn").href = p.url;
-    pGrid.appendChild(a);
-  });
+    return a;
+  };
+  projects.forEach(p => pGrid.appendChild(makeCard(p)));
+  const presGrid = document.getElementById("presGrid");
+  projects.filter(p => p.pres).forEach(p => presGrid.appendChild(makeCard(p)));
   const playable = projects.filter(p => p.play);
   document.querySelectorAll("button[data-play]").forEach(b => b.addEventListener("click", () => openPlayer(playable[+b.dataset.play])));
   document.getElementById("projCount").textContent = projects.length;
@@ -1180,7 +1300,10 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
   const stripItems = projects.filter(p => p.url || p.play || p.media).slice(0, 16);
   [...stripItems, ...stripItems].forEach((p, i) => {
     const a = el("a", "", picHtml(p) + '<span>' + esc(p.t) + '</span>');
-    a.href = "#projects"; if (i >= stripItems.length) { a.setAttribute("aria-hidden", "true"); a.tabIndex = -1; }
+    a.href = p.url || p.play || p.drive || "#projects";
+    if (p.url) { a.target = "_blank"; a.rel = "noopener"; }
+    if (p.media || p.play) a.addEventListener("click", e => { e.preventDefault(); p.media ? openMedia(p) : openPlayer(p); });
+    if (i >= stripItems.length) { a.setAttribute("aria-hidden", "true"); a.tabIndex = -1; }
     strip.appendChild(a);
   });
 
@@ -1210,11 +1333,11 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
   const courses = [
     ["EME 601", "Introduction to Instructional Design", 4, "i-puzzle", "k-mint",
       "Through this course, I developed a strong foundation in instructional design principles, processes, and models.",
-      "I learned how to conduct needs assessments, analyze learner characteristics, define measurable learning objectives, and select appropriate instructional strategies. I gained an understanding of the ADDIE framework and how to apply a systematic approach to designing effective learning experiences. This course helped me recognize the importance of aligning instructional goals, learning activities, and assessments to meet learners' needs.", [["Instructional Design Document", "https://drive.google.com/file/d/14BA5omqkqksw_8OMawGjhWq0XOQluoTkSdbaLHciKX4/view"]]],
+      "I learned how to conduct needs assessments, analyze learner characteristics, define measurable learning objectives, and select appropriate instructional strategies. I gained an understanding of the ADDIE framework and how to apply a systematic approach to designing effective learning experiences. This course helped me recognize the importance of aligning instructional goals, learning activities, and assessments to meet learners' needs.", [["Instructional Design Document", "https://drive.google.com/file/d/14BA5omqkqksw_8OMawGjhWq0XOQluoTkSdbaLHciKX4/view"], ["Annotation", "#cs-eme601"]]],
     ["EME 602", "Theories of Learning and Cognition for Instruction", 4, "i-bulb", "k-sun",
       "In this course, I explored how people learn and how different learning theories influence instructional design decisions.",
       "I developed an understanding of behaviorism, cognitivism, constructivism, motivation, and cognitive processes such as memory and knowledge retention. I learned how to translate these theories into practical instructional strategies that encourage engagement, critical thinking, and meaningful learning. This course strengthened my ability to design learning experiences grounded in evidence-based learning principles.",
-      [["Theory Paper", DV("1vkxZnV3-GzSxUqAstejuXh4BejcYi0hM")], ["Cognitive Information Processing Theory (presentation)", DV("1czeLPoMbKyIQ-YqtWKX3oFOW86TwBXym")]]],
+      [["Personal Theory of ID", "#personal-theory"], ["Theory Paper", DV("1vkxZnV3-GzSxUqAstejuXh4BejcYi0hM")], ["Cognitive Information Processing Theory (presentation)", DV("1czeLPoMbKyIQ-YqtWKX3oFOW86TwBXym")]]],
     ["EME 603", "Inquiry and Measurement", 4, "i-chart", "k-olive",
       "Through this course, I gained experience in educational research, inquiry, and measurement.",
       "I learned how to formulate research questions, develop research instruments, and collect and analyze qualitative and quantitative data. I explored research methods such as surveys, interviews, and participant feedback to investigate educational challenges. This course strengthened my understanding of ethical research practices and the importance of using evidence to evaluate learning experiences and make informed instructional decisions.", [["Research Report (in progress)", "https://drive.google.com/file/d/1zLjcKOe4s7o3LcV6mUmjC_yPialpl_Jz/view"]]],
@@ -1276,7 +1399,6 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
 
   /* Research documents */
   const docs = [
-    ["Theory Paper", "EME 602 · Paper", "A research paper on learning theory and how it shapes instructional design.", "book", "p-sage", "https://drive.google.com/file/d/1vkxZnV3-GzSxUqAstejuXh4BejcYi0hM/view"],
     ["Research Report", "EME 603 · In progress", "The full study report.", "doc", "p-mint", "https://drive.google.com/file/d/1zLjcKOe4s7o3LcV6mUmjC_yPialpl_Jz/view"],
     ["Article Review", "Analysis", "A critical review of published research.", "lens", "p-sage", "https://drive.google.com/file/d/1BOqWqtEEKvbDoGD2DMPxY3R_fHpYkk8K/view"],
     ["Relating Theory with Practice", "Reflection", "Learning theory meets real design decisions.", "bridge", "p-olive", "https://drive.google.com/file/d/1bsHA9uYyeqF3ssbfAqL44cZFezO8zCmR/view"]
@@ -1350,6 +1472,17 @@ dialog.lightbox .close { position: absolute; top: 8px; right: 8px; background: v
   document.querySelectorAll("[data-intro]").forEach(b => b.addEventListener("click", () => { if (introDlg.showModal) introDlg.showModal(); introVideo.play().catch(() => {}); }));
   document.getElementById("introClose").addEventListener("click", () => introDlg.close());
   introDlg.addEventListener("close", () => introVideo.pause());
+
+  /* Contact form: composes an email to Diti in the visitor's email app */
+  document.getElementById("contactForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const f = e.target, note = document.getElementById("cfNote");
+    const name = f.name.value.trim(), email = f.email.value.trim(), msg = f.message.value.trim();
+    if (!name || !email || !msg) { note.textContent = "Please fill in your name, email and message."; return; }
+    const body = msg + "\n\n" + name + "\n" + email;
+    location.href = "mailto:ditishah1202@gmail.com?subject=" + encodeURIComponent("Portfolio message from " + name) + "&body=" + encodeURIComponent(body);
+    note.textContent = "Your email app should open with the message ready. If it doesn't, email ditishah1202@gmail.com directly.";
+  });
 
   /* Router */
   const pages = [...document.querySelectorAll(".page")];
